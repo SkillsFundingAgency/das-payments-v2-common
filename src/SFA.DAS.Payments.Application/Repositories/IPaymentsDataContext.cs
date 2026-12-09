@@ -33,6 +33,8 @@ namespace SFA.DAS.Payments.Application.Repositories
         DbSet<CollectionPeriodModel> CollectionPeriod { get; }
         DbSet<SubmissionJobsToBeDeletedModel> SubmissionJobsToBeDeleted { get; set; }
         DbSet<ApprenticeshipEmploymentVerificationModel> ApprenticeshipEmploymentVerification { get; set; }
+        DbSet<ApprenticeshipEmploymentVerificationHistoryModel> ApprenticeshipEmploymentVerificationHistory { get; set; }
+        DbSet<EmploymentValidationStatusModel> EmploymentValidationStatus { get; set; }
 
         DatabaseFacade Database { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default(CancellationToken));
