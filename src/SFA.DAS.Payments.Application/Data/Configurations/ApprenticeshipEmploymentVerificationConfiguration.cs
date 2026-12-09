@@ -12,6 +12,7 @@ namespace SFA.DAS.Payments.Application.Data.Configurations
 
             builder.HasKey(x => x.Id);
 
+            builder.Property(x => x.Id).HasColumnName("Id").UseIdentityColumn().IsRequired();
             builder.Property(x => x.ApprenticeshipId).HasColumnName("ApprenticeshipId").IsRequired();
             builder.Property(x => x.PreEmploymentStatus).HasColumnName("PreEmploymentStatus").IsRequired();
             builder.Property(x => x.PreEmploymentCorrelationId).HasColumnName("PreEmploymentCorrelationId");
@@ -19,14 +20,12 @@ namespace SFA.DAS.Payments.Application.Data.Configurations
             builder.Property(x => x.FirstHiringGrantCorrelationId).HasColumnName("FirstHiringGrantCorrelationId");
             builder.Property(x => x.SecondHiringGrantStatus).HasColumnName("SecondHiringGrantStatus").IsRequired();
             builder.Property(x => x.SecondHiringGrantCorrelationId).HasColumnName("SecondHiringGrantCorrelationId");
-            builder.Property(x => x.CreationDate).HasColumnName("CreationDate").IsRequired();
-            builder.Property(x => x.UpdateDate).HasColumnName("UpdateDate").IsRequired();
+            builder.Property(x => x.CreationDate).HasColumnName("CreationDate").HasDefaultValueSql("SYSUTCDATETIME()").IsRequired();
 
-            builder.HasIndex(x => x.ApprenticeshipId).IsUnique();
-
-            builder.HasOne<ApprenticeshipModel>()
-                .WithOne()
-                .HasForeignKey<ApprenticeshipEmploymentVerificationModel>(x => x.ApprenticeshipId);
+            builder.HasOne<ApprenticeshipModel>().WithMany().HasForeignKey(x => x.ApprenticeshipId);
+            builder.HasOne<EmploymentValidationStatusModel>().WithMany().HasForeignKey(x => x.PreEmploymentStatus);
+            builder.HasOne<EmploymentValidationStatusModel>().WithMany().HasForeignKey(x => x.FirstHiringGrantStatus);
+            builder.HasOne<EmploymentValidationStatusModel>().WithMany().HasForeignKey(x => x.SecondHiringGrantStatus);
         }
     }
 }

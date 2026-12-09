@@ -33,6 +33,7 @@ namespace SFA.DAS.Payments.Application.Repositories
         public virtual DbSet<SubmissionJobsToBeDeletedModel> SubmissionJobsToBeDeleted { get; set; }
         public virtual DbSet<ApprenticeshipEmploymentVerificationModel> ApprenticeshipEmploymentVerification { get; set; }
         public virtual DbSet<ApprenticeshipEmploymentVerificationHistoryModel> ApprenticeshipEmploymentVerificationHistory { get; set; }
+        public virtual DbSet<EmploymentValidationStatusModel> EmploymentValidationStatus { get; set; }
 
         public PaymentsDataContext(string connectionString)
         {
@@ -70,6 +71,7 @@ namespace SFA.DAS.Payments.Application.Repositories
             modelBuilder.ApplyConfiguration(new SubmissionJobsToBeDeletedModelConfiguration());
             modelBuilder.ApplyConfiguration(new ApprenticeshipEmploymentVerificationConfiguration());
             modelBuilder.ApplyConfiguration(new ApprenticeshipEmploymentVerificationHistoryConfiguration());
+            modelBuilder.ApplyConfiguration(new EmploymentValidationStatusConfiguration());
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
